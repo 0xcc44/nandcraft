@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Nandcraft — build a computer from scratch</title>
+<meta name="description" content="A touch-first logic puzzle: build a working computer starting from a single NAND gate.">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══ Home ═══ -->
+<div id="screen-home" class="screen">
+  <div class="home-inner">
+    <header class="home-head">
+      <div class="logo">NAND<span>CRAFT</span></div>
+      <p class="tagline">From one weird little gate… to a whole computer.</p>
+    </header>
+    <div class="skin-toggle" role="group" aria-label="Edition">
+      <button type="button" data-skin="circuit">Circuit</button>
+      <button type="button" data-skin="breadboard">Breadboard</button>
+    </div>
+    <p id="edition-note" class="edition-note"></p>
+    <p id="home-progress" class="home-progress"></p>
+    <button id="btn-continue" class="btn primary big">▶ Start</button>
+    <div id="chapters"></div>
+
+    <section class="chapter">
+      <h2>Free Play</h2>
+      <button id="card-sandbox" class="level-card sandbox" type="button">
+        <span class="lv-num">∞</span>
+        <span class="lv-name">Sandbox</span>
+        <span class="lv-sub">Every part you’ve unlocked, plus switches, lamps and a live clock.</span>
+      </button>
+    </section>
+
+    <footer class="home-foot">
+      <p>Inspired by the wonderful <a href="https://nandgame.com" target="_blank" rel="noopener">nandgame.com</a> — rebuilt touch-first, with live simulation.</p>
+      <p>Works offline · add to your home screen for the full app feel.</p>
+      <button id="btn-reset" class="btn subtle">Reset progress</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ═══ Level ═══ -->
+<div id="screen-level" class="screen hidden">
+  <header class="topbar">
+    <button id="btn-back" class="icon-btn" aria-label="Back">‹</button>
+    <div class="title-block">
+      <div id="level-name">Level</div>
+      <div id="level-num" class="sub"></div>
+    </div>
+    <div id="cost-chip" class="cost-chip"></div>
+    <button id="btn-sound" class="icon-btn compact" aria-label="Toggle sound">🔊</button>
+    <button id="btn-help" class="icon-btn" aria-label="Help">?</button>
+    <button id="btn-verify" class="btn primary">Test</button>
+  </header>
+
+  <div id="board-wrap">
+    <div id="wire-hint">Now tap the pin you want to connect to <em>(tap anywhere else to cancel)</em></div>
+    <div id="badge-unstable">⚡ unstable loop</div>
+    <div id="badge-short">💥 short circuit</div>
+
+    <div class="float left">
+      <button id="btn-undo" class="icon-btn" aria-label="Undo">↩</button>
+      <button id="btn-redo" class="icon-btn" aria-label="Redo">↪</button>
+    </div>
+    <div id="spec-overlay" hidden>
+      <div class="spec-head">
+        <button class="spec-toggle" aria-expanded="true"><span class="spec-chev">▾</span> What to build</button>
+        <button class="spec-close" aria-label="Hide the spec">✕</button>
+      </div>
+      <div id="spec-body"></div>
+    </div>
+
+    <div class="float right">
+      <button id="btn-spec" class="icon-btn" aria-label="Show what to build" title="What to build">⊞</button>
+      <button id="btn-zoom-in" class="icon-btn" aria-label="Zoom in">＋</button>
+      <button id="btn-zoom-out" class="icon-btn" aria-label="Zoom out">－</button>
+      <button id="btn-fit" class="icon-btn" aria-label="Fit view">⛶</button>
+    </div>
+
+    <div id="action-bar">
+      <span id="action-label"></span>
+      <button id="btn-info" class="btn ghost" style="display:none">Info</button>
+      <button id="btn-program" class="btn ghost" style="display:none">Program</button>
+      <button id="btn-delete" class="btn danger">Delete</button>
+    </div>
+
+    <div id="transport" hidden>
+      <button id="btn-rewind" class="tp" aria-label="Restart from zero" title="Restart">⏮</button>
+      <button id="btn-play" class="tp play" aria-label="Run the clock" title="Run">▶</button>
+      <button id="btn-step" class="tp" aria-label="One clock tick" title="One tick">⏭</button>
+      <button id="btn-speed" class="tp speed" aria-label="Clock speed" title="Speed">1×</button>
+    </div>
+  </div>
+
+  <nav id="palette" aria-label="Parts tray"></nav>
+</div>
+
+<!-- ═══ Sheets & overlays ═══ -->
+<div id="scrim"></div>
+<div class="sheet" id="sheet-help">
+  <button class="sheet-close" aria-label="Close">✕</button>
+  <div class="sheet-scroll" id="help-body"></div>
+</div>
+<div class="sheet" id="sheet-result">
+  <button class="sheet-close" aria-label="Close">✕</button>
+  <div class="sheet-scroll" id="result-body"></div>
+</div>
+<div class="sheet" id="sheet-prog">
+  <button class="sheet-close" aria-label="Close">✕</button>
+  <div class="sheet-scroll" id="prog-body"></div>
+</div>
+<div id="toast"></div>
+<div id="part-tip" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+<!-- Cloudflare Web Analytics (cookie-free visit counts; same token on every host) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fb5591c89f3145e7917477fd49af9b9b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
